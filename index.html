@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ==============================================================
+       Search for "TODO" to find everything still to fill in.
+       Replace YOUR_GH_USERNAME / YOUR_REPO everywhere with your
+       GitHub username and repository name.
+       ============================================================== -->
+
+  <title>Cluster-Robust Information Fusion for RGB-D Gaussian Splatting SLAM in Degenerate Scenes</title>
+  <meta name="title" content="CR-GS SLAM: Cluster-Robust Information Fusion for RGB-D Gaussian Splatting SLAM in Degenerate Scenes">
+  <meta name="description" content="A joint G-ICP, photometric and motion-prior tracker for 3DGS SLAM that corrects each term's information with cluster-robust statistics, staying accurate in degenerate scenes.">
+  <meta name="keywords" content="SLAM, 3D Gaussian Splatting, RGB-D SLAM, degenerate scenes, G-ICP, cluster-robust estimation, sandwich estimator, information fusion, OpenLORIS, TUM RGB-D">
+  <!-- TODO: authors -->
+  <meta name="author" content="Gaia Borghi, João Carlos Virgolino Soares, Claudio Semini">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="CR-GS SLAM: Cluster-Robust Information Fusion for RGB-D Gaussian Splatting SLAM in Degenerate Scenes">
+  <meta property="og:description" content="A joint G-ICP, photometric and motion-prior tracker for 3DGS SLAM that corrects each term's information with cluster-robust statistics, staying accurate in degenerate scenes.">
+  <meta property="og:url" content="https://YOUR_GH_USERNAME.github.io/YOUR_REPO/">
+  <meta property="og:image" content="https://YOUR_GH_USERNAME.github.io/YOUR_REPO/static/images/social_preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CR-GS SLAM: Information Fusion for RGB-D Gaussian Splatting SLAM in Degenerate Scenes">
+  <meta name="twitter:description" content="A joint G-ICP, photometric and motion-prior tracker for 3DGS SLAM that corrects each term's information with cluster-robust statistics, staying accurate in degenerate scenes.">
+  <meta name="twitter:image" content="https://YOUR_GH_USERNAME.github.io/YOUR_REPO/static/images/social_preview.png">
+
+  <!-- Google Scholar -->
+  <meta name="citation_title" content="CR-GS SLAM: Cluster-Robust Information Fusion for RGB-D Gaussian Splatting SLAM in Degenerate Scenes">
+  <!-- TODO: one line per author, "Last, First" -->
+  <meta name="citation_author" content="Borghi, Gaia">
+  <meta name="citation_author" content="Virgolino Soares, João Carlos">
+  <meta name="citation_author" content="Semini, Claudio">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_conference_title" content="  ">
+  <!-- TODO: arXiv ID -->
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/ARXIV_ID">
+
+  <meta name="theme-color" content="#2563eb">
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.min.js"></script>
+  <script defer src="static/js/bulma-slider.min.js"></script>
+  <script defer src="static/js/index.js"></script>
+
+  <style>
+    .figure-img { width: 100%; height: auto; border-radius: 6px; }
+    .figure-caption { font-size: 0.95rem; color: #4a4a4a; margin-top: 0.75rem; text-align: justify; }
+    .highlights { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .highlight-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 1rem; text-align: center; }
+    .highlight-card .num { font-size: 1.8rem; font-weight: 800; color: #2563eb; line-height: 1.1; }
+    .highlight-card .lbl { font-size: 0.85rem; color: #555; margin-top: 0.35rem; }
+    .table-wrap { overflow-x: auto; margin: 1rem 0; }
+    .results-table { border-collapse: collapse; font-size: 0.8rem; width: 100%; white-space: nowrap; }
+    .results-table th, .results-table td { padding: 0.35rem 0.5rem; text-align: center; border-bottom: 1px solid #eee; }
+    .results-table thead th { background: #f5f5f5; font-weight: 600; vertical-align: bottom; }
+    .results-table .len { font-weight: 400; color: #777; font-size: 0.72rem; }
+    .results-table td.method { text-align: left; font-weight: 500; position: sticky; left: 0; background: #fff; }
+    .results-table thead th:first-child { position: sticky; left: 0; z-index: 1; }
+    .results-table tr.group td { background: #fafafa; font-style: italic; color: #666; text-align: left; }
+    .results-table tr.ours td { font-weight: 700; }
+    .results-table tr.ours td.method { background: #eff6ff; }
+    .results-table td.best   { background: #fecaca; }
+    .results-table td.second { background: #fed7aa; }
+    .results-table td.third  { background: #fef08a; }
+    .results-table td.na { color: #999; }
+    .results-table.compact { font-size: 0.9rem; }
+    .legend { font-size: 0.8rem; color: #555; }
+    .legend span { padding: 0 0.4rem; border-radius: 3px; }
+    .render-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+    .render-grid figure { margin: 0; }
+    .render-grid figcaption { text-align: center; font-size: 0.9rem; margin-top: 0.3rem; }
+    .render-grid figure.ours figcaption { font-weight: 700; color: #2563eb; }
+    @media (max-width: 600px) { .render-grid { grid-template-columns: 1fr; } }
+
+    /* ---- Teaser: two small videos stacked on the left, one big on the right ---- */
+    .teaser-grid { display: grid; grid-template-columns: 1fr 2.2fr; gap: 0.6rem; }
+    .teaser-grid figure { position: relative; margin: 0; background: #000; border-radius: 6px; overflow: hidden; }
+    .teaser-side { display: grid; grid-template-rows: 1fr 1fr; gap: 0.6rem; }
+    /* the small videos fill their half of the big video's height without changing it */
+    .teaser-side video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    .teaser-grid figure.is-plot { background: #fff; border: 1px solid #e5e7eb; }   /* white around the plot instead of black bars */
+    .teaser-main video { display: block; width: 100%; height: auto; }
+    .teaser-grid .cmp-label { font-size: 0.75rem; top: 6px; left: 6px; max-width: calc(100% - 12px); }
+    @media (max-width: 768px) {          /* phones: big video on top, the two small ones side by side below */
+      .teaser-grid { grid-template-columns: 1fr; }
+      .teaser-main { order: -1; }
+      .teaser-side { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+      .teaser-side figure { aspect-ratio: 4 / 3; }
+    }
+
+    /* ---- Video tabs (click a sequence to switch video) ---- */
+    .vid-tabs { margin: 1.5rem 0 1rem; }
+    .vid-tabs a { cursor: pointer; }
+    .vid-tabs.is-toggle li.is-active a { background: #2563eb !important; border-color: #2563eb !important; color: #fff !important; }
+    .vid-pane { display: none; }
+    .vid-pane.is-active { display: block; }
+    .vid-pane video { width: 100%; height: auto; display: block; border-radius: 6px; background: #000; }
+    .vid-pane .figure-caption { text-align: center; }
+
+    /* ---- Two-video comparison slider ---- */
+    .cmp { position: relative; overflow: hidden; border-radius: 6px; background: #000; cursor: ew-resize;
+           user-select: none; -webkit-user-select: none; touch-action: pan-y; --pos: 50%; }
+    .cmp video { display: block; width: 100%; height: auto; pointer-events: none; }
+    .cmp .cmp-top { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+                    clip-path: inset(0 0 0 var(--pos)); }
+    .cmp-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 3px; margin-left: -1.5px;
+                  background: #fff; box-shadow: 0 0 6px rgba(0,0,0,.5); pointer-events: none; }
+    .cmp-knob { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 42px; height: 42px;
+                border-radius: 50%; background: #fff; color: #2563eb; font-size: 11px; letter-spacing: -1px;
+                display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 6px rgba(0,0,0,.4); }
+    .cmp-label { position: absolute; top: 10px; padding: 2px 10px; border-radius: 4px; font-size: 0.85rem; font-weight: 600;
+                 color: #fff; background: rgba(0,0,0,.55); pointer-events: none; }
+    .cmp-label-left { left: 10px; }
+    .cmp-label-right { right: 10px; }
+    .cmp:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+
+    /* ---- Three-way image slider: GS-ICP | Spectral | Ours ---- */
+    .tri { position: relative; overflow: hidden; border-radius: 6px; background: #000; cursor: ew-resize;
+           user-select: none; -webkit-user-select: none; touch-action: pan-y; --p1: 33.33%; --p2: 66.67%; }
+    .tri-layer { position: absolute; inset: 0; }
+    .tri-layer:first-child { position: relative; }
+    .tri-layer img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .tri-spectral { clip-path: inset(0 calc(100% - var(--p2)) 0 0); }
+    .tri-gsicp    { clip-path: inset(0 calc(100% - var(--p1)) 0 0); }
+    .tri-label { position: absolute; top: 10px; padding: 2px 10px; border-radius: 4px; font-size: 0.8rem; font-weight: 600;
+                 color: #fff; background: rgba(0,0,0,.6); white-space: nowrap; pointer-events: none; }
+    .tri-handle { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: #fff;
+                  box-shadow: 0 0 6px rgba(0,0,0,.5); pointer-events: none; }
+    .tri.is-43 { max-width: 760px; margin: 0 auto; }   /* 4:3 TUM images: keep them from getting too tall */
+    .tri:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <main id="main-content">
+
+  <!-- ===================== TITLE ===================== -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-2 publication-title">CR-GS SLAM</h1>
+              <h2 class="title is-2 publication-title">Cluster-Robust Information Fusion for RGB-D Gaussian Splatting SLAM in Degenerate Scenes</h2> 
+
+            <!-- TODO: authors and their webpages -->
+            <div class="is-size-5 publication-authors">
+              <span class="author-block"><a href="https://gaiab02.github.io/" target="_blank">Gaia Borghi</a><sup>*</sup>,</span>
+              <span class="author-block"><a href="https://virgolinosoares.github.io/" target="_blank">João Carlos Virgolino Soares</a><sup>*</sup>,</span>
+              <span class="author-block"><a href="https://dls.iit.it/people-details/-/people/claudio-semini" target="_blank">Claudio Semini</a></span>
+            </div>
+            <!-- TODO: affiliations -->
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">Istituto Italiano di Tecnologia (IIT)</span>
+            </div>
+            <div class="is-size-6 publication-authors">
+              <span class="author-block">Equal contribution<sup>*</sup></span>
+            </div>
+            <!-- <div class="is-size-5 publication-authors">
+              <span class="author-block"><b>conf 2027</b></span>
+            </div> -->
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+                <!-- TODO: arXiv ID -->
+                <!-- <span class="link-block">
+                  <a href="https://arxiv.org/pdf/ARXIV_ID" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span></a>
+                </span> -->
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2612.06255" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span></a>
+                </span>
+                <!-- TODO: put the supplementary PDF (Replica results, limitations) at static/pdfs/supplementary.pdf, or delete -->
+                <!-- <span class="link-block">
+                  <a href="static/pdfs/supplementary.pdf" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Supplementary</span></a>
+                </span> -->
+                <!-- TODO: code repository -->
+                <span class="link-block">
+                  <a href="https://github.com/iit-DLSLab/CR-GS-SLAM" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fab fa-github"></i></span><span>Code</span></a>
+                </span>
+                <span class="link-block">
+                  <a href="#video" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fab fa-youtube"></i></span><span>Video</span></a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TEASER (Figure 1) ===================== -->
+  <section class="hero teaser">
+    <div class="container is-max-desktop">
+      <div class="hero-body">
+        <!-- Three videos of the same run: input (top left), information plot (bottom left), mapping + tracking (right, big).
+             They play in sync; the big one leads (data-sync-lead). Remove the data-sync attributes to let them play freely.
+             TODO: file names and caption. -->
+        <div class="teaser-grid">
+          <div class="teaser-side">
+            <figure>
+              <video data-sync="teaser" muted loop playsinline autoplay preload="auto" src="static/videos/intro_input.mp4"></video>
+              <span class="cmp-label cmp-label-left">Input sequence</span>
+            </figure>
+            <figure class="is-plot">
+              <video data-sync="teaser" muted loop playsinline autoplay preload="auto" src="static/videos/elipse_plot_corridor.mp4"></video>
+              <span class="cmp-label cmp-label-left">Conventional vs. corrected information</span>
+            </figure>
+          </div>
+          <figure class="teaser-main">
+            <video data-sync="teaser" data-sync-lead muted loop playsinline autoplay preload="auto" src="static/videos/intro_rendered.mp4"></video>
+            <span class="cmp-label cmp-label-left">Mapping and tracking</span>
+          </figure>
+        </div>
+        <p class="figure-caption">CR-GS SLAM is an RGB-D Gaussian Splatting SLAM system that fuses geometry, color and a motion prior, and corrects each one's information with cluster-robust statistics. It track accurately and build photorealistic maps in degenerate environments: flat surfaces, self-similar structures and texture-poor scenes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ABSTRACT ===================== -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Despite its ability to generate photorealistic scene reconstructions, 3D Gaussian Splatting (3DGS) SLAM still faces
+              challenges in reliable camera tracking in scenes with limited texture or poor geometric structure. Recent approaches
+              address degeneracies through Hessian analysis and additional constraints. However, the Hessian reflects how strongly
+              measurements constrain the solution, not necessarily how reliable those constraints are, and may become overconfident
+              when residuals share common errors. We propose a joint tracker that estimates the camera pose through a Gauss&ndash;Newton
+              optimization over robust G-ICP residuals, a map-to-frame photometric term, and a constant-velocity motion prior. Instead
+              of trusting each term&rsquo;s Hessian, we correct its information using a cluster-robust sandwich estimator over image
+              tiles, reducing confidence along directions affected by correlated residuals. Errors shared by the whole frame, which
+              may escape tile statistics, are addressed through innovation tests between the registration estimates and the motion
+              prior. As a result, each source of information contributes constraints according to its estimated directional
+              reliability. Experiments on TUM RGB-D and OpenLORIS datasets show lower ATE RMSE in structureless and self-similar
+              environments compared with several state-of-the-art methods. On OpenLORIS corridors, our method achieves the lowest
+              error among the evaluated methods, with up to 69% reduction compared with GS-ICP SLAM, and 21% compared with Spectral
+              GS-SLAM. The corrected information also reduces the average normalized estimation error squared (ANEES) by approximately
+              a factor of 2.3, while running at 27 FPS on a laptop GPU.
+            </p>
+          </div>
+          <div class="highlights">
+            <div class="highlight-card"><div class="num">&minus;69%</div><div class="lbl">ATE RMSE vs. GS-ICP SLAM on OpenLORIS corridors</div></div>
+            <!-- <div class="highlight-card"><div class="num">&minus;21%</div><div class="lbl">ATE RMSE vs. Spectral GS-SLAM</div></div> -->
+            <div class="highlight-card"><div class="num">2.3&times;</div><div class="lbl">lower ANEES: better-calibrated pose information</div></div>
+            <div class="highlight-card"><div class="num">27 FPS</div><div class="lbl">on a laptop GPU (RTX 5060 8 Gb)</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== METHOD ===================== -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Method</h2>
+      <img class="figure-img" src="static/images/system_overview(2).png" alt="System overview: G-ICP, color and motion-prior residuals fused in a single Gauss-Newton problem with cluster-robust information correction">
+      <p class="content has-text-justified" style="margin-top:1.5rem;">
+        CR-GS SLAM estimates the camera pose by jointly optimizing robust G-ICP, a map-to-frame photometric term and a
+        constant-velocity motion prior, so that when one source drifts the others can still constrain the pose.
+        Rather than trusting each term&rsquo;s Hessian, which can be overconfident when residuals share common 
+        errors, the information of each term is corrected with a cluster-robust sandwich estimator
+        over image tiles, and with an cross-source consistency check for errors that affect the majority of the frame.
+        Each source therefore contributes only along the directions where it is actually reliable. Mapping is inherited
+        from GS-ICP SLAM.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== NS-T NEAR VIDEO ===================== -->
+  <section class="hero is-small is-light" id="video">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <!-- TODO: rename the section if you prefer -->
+        <h2 class="title is-3 has-text-centered">System result overview</h2>
+        <!-- Two videos side by side (they stack on phones). TODO: second video file + caption -->
+        <div class="columns is-centered is-vcentered">
+          <div class="column is-half">
+            <video class="figure-img" controls muted loop playsinline autoplay preload="auto"
+                   src="static/videos/ns_near_rend_traj.mp4" style="display:block;background:#000;"></video>
+            <p class="figure-caption has-text-centered">
+              TUM NS-T Near: rendered 3DGS map with the estimated camera trajectory. The camera moves over a flat surface,
+              where G-ICP alone is unconstrained along the plane.
+            </p>
+          </div>
+          <div class="column is-half">
+            <video class="figure-img" controls muted loop playsinline autoplay preload="auto"
+                   src="static/videos/s_nt_far_traj(1).mp4" style="display:block;background:#000;"></video>
+            <p class="figure-caption has-text-centered">
+              TUM S-NT Near: rendered 3DGS map with the estimated camera trajectory. The camera moves over a white structure,
+              where visual information alone are insufficent to constrain the pose.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TRACKING ===================== -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Tracking Accuracy</h2>
+      <p class="content has-text-justified">
+        Estimated trajectories of GS-ICP SLAM, Spectral GS-SLAM and ours against the ground truth. In the structureless scene
+        G-ICP drifts unconstrained along the flat surface; in the textureless scene the photometric term carries little information,
+        and the corrected fusion keeps the trajectory close to the ground truth in both.
+      </p>
+
+      <!-- ============ TRAJECTORY VIDEOS (side by side, stacked on phones) ============ -->
+      <div class="columns is-centered is-vcentered">
+          <div class="column is-half">
+            <video class="figure-img" controls muted loop playsinline autoplay preload="auto"
+                   src="static/videos/traj_ns_far.mp4" style="display:block;background:#000;"></video>
+            <p class="figure-caption has-text-centered"><b>TUM NS-T Far (4.5&nbsp;m)</b><br>Flat textured floor without geometric structure.</p>
+          </div>
+          <div class="column is-half">
+            <video class="figure-img" controls muted loop playsinline autoplay preload="auto"
+                   src="static/videos/traj_nt_far_val.mp4" style="display:block;background:#000;"></video>
+            <p class="figure-caption has-text-centered"><b>TUM S-NT Far Val. (5.5&nbsp;m)</b><br>White structure without visual texture.</p>
+          </div>
+      </div>
+
+      <h3 class="title is-5 has-text-centered" style="margin-top:2rem;">ATE RMSE (m) on all sequences</h3>
+      <div class="table-wrap"><table class="results-table">
+<thead><tr><th rowspan="2">Method</th><th colspan="11">TUM RGB-D</th><th colspan="3">OpenLORIS</th></tr><tr><th>FR1 Desk<br><span class="len">(10.6 m)</span></th><th>FR2 XYZ<br><span class="len">(9.7 m)</span></th><th>FR3 Long Office<br><span class="len">(22.2 m)</span></th><th>NS-T Near<br><span class="len">(13.8 m)</span></th><th>NS-T Far<br><span class="len">(4.5 m)</span></th><th>NS-T Near Val.<br><span class="len">(15.0 m)</span></th><th>NS-T Far Val.<br><span class="len">(5.5 m)</span></th><th>S-NT Near<br><span class="len">(4.4 m)</span></th><th>S-NT Far<br><span class="len">(4.6 m)</span></th><th>S-NT Near Val.<br><span class="len">(4.7 m)</span></th><th>S-NT Far Val.<br><span class="len">(5.5 m)</span></th><th>Corridor 1-2<br><span class="len">(143 m)</span></th><th>Corridor 1-3<br><span class="len">(74.8 m)</span></th><th>Corridor 1-4<br><span class="len">(69.9 m)</span></th></tr></thead><tbody>
+<tr><td class="method">GS-ICP SLAM</td><td>0.0504</td><td>0.0236</td><td>0.0719</td><td>1.9428</td><td>1.1568</td><td>1.9193</td><td>1.4304</td><td>0.0493</td><td>0.0502</td><td style="background:#bbf7d0;">0.0126</td><td>0.0664</td><td>15.0119</td><td>12.5738</td><td>11.8090</td></tr>
+<tr><td class="method">Spectral GS-SLAM</td><td style="background:#bbf7d0;">0.0289</td><td>0.0225</td><td>0.1055</td><td>0.0576</td><td>0.2595</td><td>0.1431</td><td>0.2118</td><td style="background:#bbf7d0;">0.0177</td><td style="background:#bbf7d0;">0.0259</td><td>0.0131</td><td>0.0793</td><td class="na">OOM</td><td>5.6456</td><td>4.5646</td></tr>
+<tr class="ours"><td class="method">Ours</td><td>0.0562</td><td style="background:#bbf7d0;">0.0201</td><td style="background:#bbf7d0;">0.0515</td><td style="background:#bbf7d0;">0.0480</td><td style="background:#bbf7d0;">0.0698</td><td style="background:#bbf7d0;">0.0351</td><td style="background:#bbf7d0;">0.0870</td><td>0.0616</td><td>0.0414</td><td>0.0883</td><td style="background:#bbf7d0;">0.0398</td><td style="background:#bbf7d0;">9.5315</td><td style="background:#bbf7d0;">4.9919</td><td style="background:#bbf7d0;">3.6262</td></tr>
+</tbody></table></div>
+      <p class="legend has-text-centered">
+        <span style="background:#bbf7d0;">green</span> = best. NS: no structure, S: structure, T: texture, NT: no texture, Val.: validation,
+        OOM: out of memory. Median of 5 runs. Comparison with the other baselines is in the paper.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== RENDERING ===================== -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Rendering Quality</h2>
+      <p class="content has-text-justified">
+        Visual comparison of rendering mapping quality against GS-ICP SLAM and Spectal GS-SLAM. In our work we use the same mapper as GS-ICP SLAM, so differences in rendering come from the estimated poses. Drift corrupts the
+        baseline map along the unconstrained directions, while our poses keep the reconstruction consistent.
+      </p>
+
+      <!-- ============ RENDERING SLIDERS (tabs) ============
+           Each tab = one sequence, with two same-length videos: ground truth (LEFT) and our rendering (RIGHT).
+           TODO: set the tab names, file names and captions for sequences 2-4. -->
+      <div class="tabs is-toggle is-centered vid-tabs" data-panes="render-panes">
+        <ul>
+          <li class="is-active"><a data-target="rnd-corridor">Corridor 1-4</a></li>
+          <li><a data-target="rnd-seq2">NS-T Far</a></li>
+          <li><a data-target="rnd-seq3">S-NT Far Val.</a></li>
+        </ul>
+      </div>
+      <div id="render-panes">
+        <div class="vid-pane is-active" id="rnd-corridor">
+          <div class="cmp" tabindex="0" aria-label="Drag to compare ground truth and rendering">
+            <video class="cmp-base" src="static/videos/corridor_rendered_gsicp.mp4" muted loop playsinline autoplay preload="auto"></video>
+            <video class="cmp-top" src="static/videos/corridor_rendered_our.mp4" muted loop playsinline autoplay preload="auto"></video>
+            <div class="cmp-handle"><span class="cmp-knob">&#9664;&#9654;</span></div>
+            <span class="cmp-label cmp-label-left">GS-ICP SLAM</span>
+            <span class="cmp-label cmp-label-right">Ours</span>
+          </div>
+          <div class="has-text-centered" style="margin-top:0.75rem;">
+            <button class="button is-small is-rounded cmp-play"><span class="icon"><i class="fas fa-pause"></i></span><span>Pause</span></button>
+          </div>
+          <p class="figure-caption">OpenLORIS Corridor 1-4 (69.9&nbsp;m). Showing only the straight corridor section. Drag the bar to compare.</p>
+        </div>
+        <div class="vid-pane" id="rnd-seq2">
+          <div class="cmp" tabindex="0" aria-label="Drag to compare ground truth and rendering">
+            <video class="cmp-base" src="static/videos/ns_far_rendered_gsicp.webm" muted loop playsinline preload="metadata"></video>
+            <video class="cmp-top" src="static/videos/ns_far_rendered_ours.webm" muted loop playsinline preload="metadata"></video>
+            <div class="cmp-handle"><span class="cmp-knob">&#9664;&#9654;</span></div>
+            <span class="cmp-label cmp-label-left">Ground truth</span>
+            <span class="cmp-label cmp-label-right">Ours (rendered)</span>
+          </div>
+          <div class="has-text-centered" style="margin-top:0.75rem;">
+            <button class="button is-small is-rounded cmp-play"><span class="icon"><i class="fas fa-pause"></i></span><span>Pause</span></button>
+          </div>
+          <p class="figure-caption">SEQUENCE_2 caption.</p>
+        </div>
+        <div class="vid-pane" id="rnd-seq3">
+          <div class="cmp" tabindex="0" aria-label="Drag to compare ground truth and rendering">
+            <video class="cmp-base" src="static/videos/nt_far_val_rendered_gsicp.webm" muted loop playsinline preload="metadata"></video>
+            <video class="cmp-top" src="static/videos/nt_far_val_rendered_ours.mp4" muted loop playsinline preload="metadata"></video>
+            <div class="cmp-handle"><span class="cmp-knob">&#9664;&#9654;</span></div>
+            <span class="cmp-label cmp-label-left">Ground truth</span>
+            <span class="cmp-label cmp-label-right">Ours (rendered)</span>
+          </div>
+          <div class="has-text-centered" style="margin-top:0.75rem;">
+            <button class="button is-small is-rounded cmp-play"><span class="icon"><i class="fas fa-pause"></i></span><span>Pause</span></button>
+          </div>
+          <p class="figure-caption">SEQUENCE_3 caption.</p>
+        </div>
+      </div>
+
+      <h3 class="title is-5 has-text-centered" style="margin-top:2rem;">Visual Comparison</h3>
+<!-- ============ 3-WAY IMAGE SLIDER (tabs) ============
+           Each tab = one scene. Left: GS-ICP SLAM, middle: Ours, right: Spectral GS-SLAM. Drag either bar.
+           Images: static/images/cmp/<scene>_gsicp.jpg, _spectral.jpg, _ours.jpg (same size within a scene).
+           PSNR values are averaged over the full sequence (as in the paper). -->
+      <div class="tabs is-toggle is-centered vid-tabs" data-panes="tri-panes">
+        <ul>
+          <li class="is-active"><a data-target="tri-structureless">NS-T Far</a></li>
+          <li><a data-target="tri-textureless">S-NT Far Val.</a></li>
+          <li><a data-target="tri-desk">FR1 Desk</a></li>
+          <li><a data-target="tri-xyz">FR2 XYZ</a></li>
+          <li><a data-target="tri-long">FR3 Long Office</a></li>
+          <li><a data-target="tri-reflective">Reflective</a></li>
+          <li><a data-target="tri-corridor">Corridor</a></li>
+        </ul>
+      </div>
+      <div id="tri-panes">
+        <div class="vid-pane is-active" id="tri-structureless">
+          <div class="tri is-43" tabindex="0" aria-label="Drag the bars to compare GS-ICP SLAM, ours and Spectral GS-SLAM">
+            <div class="tri-layer"><img src="static/images/NS_far_spectral.png" alt="Spectral GS-SLAM rendering" loading="lazy"><span class="tri-label" style="right:10px;">Spectral GS-SLAM &middot; 22.79&nbsp;dB</span></div>
+            <div class="tri-layer" style="clip-path: inset(0 calc(100% - var(--p2)) 0 0);"><img src="static/images/NS_far_our.png" alt="Ours rendering" loading="lazy"><span class="tri-label" style="left:calc(var(--p1) + 10px);">Ours &middot; 27.02&nbsp;dB</span></div>
+            <div class="tri-layer" style="clip-path: inset(0 calc(100% - var(--p1)) 0 0);"><img src="static/images/NS_far_gsicp.png" alt="GS-ICP SLAM rendering" loading="lazy"><span class="tri-label" style="left:10px;">GS-ICP SLAM &middot; 19.25&nbsp;dB</span></div>
+            <div class="tri-handle" style="left:var(--p1);"><span class="cmp-knob">&#9664;&#9654;</span></div>
+            <div class="tri-handle" style="left:var(--p2);"><span class="cmp-knob">&#9664;&#9654;</span></div>
+          </div>
+          <p class="figure-caption has-text-centered">TUM NS-T Far, frame 100: flat textured floor without geometric structure.</p>
+        </div>
+
+        <div class="vid-pane" id="tri-textureless">
+          <div class="tri is-43" tabindex="0" aria-label="Drag the bars to compare GS-ICP SLAM, ours and Spectral GS-SLAM">
+            <div class="tri-layer"><img src="static/images/NT_far_val_spectral.png" alt="Spectral GS-SLAM rendering" loading="lazy"><span class="tri-label" style="right:10px;">Spectral GS-SLAM &middot; 27.52&nbsp;dB</span></div>
+            <div class="tri-layer" style="clip-path: inset(0 calc(100% - var(--p2)) 0 0);"><img src="static/images/NT_far_val_our.png" alt="Ours rendering" loading="lazy"><span class="tri-label" style="left:calc(var(--p1) + 10px);">Ours &middot; 31.59&nbsp;dB</span></div>
+            <div class="tri-layer" style="clip-path: inset(0 calc(100% - var(--p1)) 0 0);"><img src="static/images/NT_far_val_gsicp.png" alt="GS-ICP SLAM rendering" loading="lazy"><span class="tri-label" style="left:10px;">GS-ICP SLAM &middot; 30.72&nbsp;dB</span></div>
+            <div class="tri-handle" style="left:var(--p1);"><span class="cmp-knob">&#9664;&#9654;</span></div>
+            <div class="tri-handle" style="left:var(--p2);"><span class="cmp-knob">&#9664;&#9654;</span></div>
+          </div>
+          <p class="figure-caption has-text-centered">TUM S-NT Far Val., frame 400: white structure without visual texture.</p>
+        </div>
+        <div class="vid-pane" id="tri-desk">
+          <div class="tri is-43" tabindex="0" aria-label="Drag the bars to compare GS-ICP SLAM, ours and Spectral GS-SLAM">
+            <div class="tri-layer"><img src="static/images/desk_spectral.png" alt="Spectral GS-SLAM rendering" loading="lazy"><span class="tri-label" style="right:10px;">Spectral GS-SLAM &middot; 17.39&nbsp;dB</span></div>
+            <div class="tri-layer" style="clip-path: inset(0 calc(100% - var(--p2)) 0 0);"><img src="static/images/desk_our.png" alt="Ours rendering" loading="lazy"><span class="tri-label" style="left:calc(var(--p1) + 10px);">Ours &middot; 18.74&nbsp;dB</span></div>
+            <div class="tri-layer" style="clip-path: inset(0 calc(100% - var(--p1)) 0 0);"><img src="static/images/desk_gsicp.png" alt="GS-ICP SLAM rendering" loading="lazy"><span class="tri-label" style="left:10px;">GS-ICP SLAM &middot; 17.26&nbsp;dB</span></div>
+            <div class="tri-handle" style="left:var(--p1);"><span class="cmp-knob">&#9664;&#9654;</span></div>
+            <div class="tri-handle" style="left:var(--p2);"><span class="cmp-knob">&#9664;&#9654;</span></div>
+          </div>
+          <p class="figure-caption has-text-centered">TUM FR1 Desk, frame 100: non-degenerate scene.</p>
+        </div>
+        <div class="vid-pane" id="tri-xyz">
+          <div class="tri is-43" tabindex="0" aria-label="Drag the bars to compare GS-ICP SLAM, ours and Spectral GS-SLAM">
+            <div class="tri-layer"><img src="static/images/xyz_spectral.png" alt="Spectral GS-SLAM rendering" loading="lazy"><span class="tri-label" style="right:10px;">Spectral GS-SLAM &middot; 20.94&nbsp;dB</span></div>
+            <div class="tri-layer" style="clip-path: inset(0 calc(100% - var(--p2)) 0 0);"><img src="static/images/xyz_our.png" alt="Ours rendering" loading="lazy"><span class="tri-label" style="left:calc(var(--p1) + 10px);">Ours &middot; 22.85&nbsp;dB</span></div>
+            <div class="tri-layer" style="clip-path: inset(0 calc(100% - var(--p1)) 0 0);"><img src="static/images/xyz_gsicp.png" alt="GS-ICP SLAM rendering" loading="lazy"><span class="tri-label" style="left:10px;">GS-ICP SLAM &middot; 21.16&nbsp;dB</span></div>
+            <div class="tri-handle" style="left:var(--p1);"><span class="cmp-knob">&#9664;&#9654;</span></div>
+            <div class="tri-handle" style="left:var(--p2);"><span class="cmp-knob">&#9664;&#9654;</span></div>
+          </div>
+          <p class="figure-caption has-text-centered">TUM FR2 XYZ, frame 100: non-degenerate scene.</p>
+        </div>
+        <div class="vid-pane" id="tri-long">
+          <div class="tri is-43" tabindex="0" aria-label="Drag the bars to compare GS-ICP SLAM, ours and Spectral GS-SLAM">
+            <div class="tri-layer"><img src="static/images/long_spectral.png" alt="Spectral GS-SLAM rendering" loading="lazy"><span class="tri-label" style="right:10px;">Spectral GS-SLAM &middot; 17.63&nbsp;dB</span></div>
+            <div class="tri-layer" style="clip-path: inset(0 calc(100% - var(--p2)) 0 0);"><img src="static/images/long_our.png" alt="Ours rendering" loading="lazy"><span class="tri-label" style="left:calc(var(--p1) + 10px);">Ours &middot; 20.94&nbsp;dB</span></div>
+            <div class="tri-layer" style="clip-path: inset(0 calc(100% - var(--p1)) 0 0);"><img src="static/images/long_gsicp.png" alt="GS-ICP SLAM rendering" loading="lazy"><span class="tri-label" style="left:10px;">GS-ICP SLAM &middot; 18.89&nbsp;dB</span></div>
+            <div class="tri-handle" style="left:var(--p1);"><span class="cmp-knob">&#9664;&#9654;</span></div>
+            <div class="tri-handle" style="left:var(--p2);"><span class="cmp-knob">&#9664;&#9654;</span></div>
+          </div>
+          <p class="figure-caption has-text-centered">TUM FR3 Long Office Househole, frame 100: non-degenerate scene.</p>
+        </div>
+        <div class="vid-pane" id="tri-reflective">
+          <div class="tri" tabindex="0" aria-label="Drag the bars to compare GS-ICP SLAM, ours and Spectral GS-SLAM">
+            <div class="tri-layer"><img src="static/images/corridor1-4_reflective_spectral.png" alt="Spectral GS-SLAM rendering" loading="lazy"><span class="tri-label" style="right:10px;">Spectral GS-SLAM &middot; 18.38&nbsp;dB</span></div>
+            <div class="tri-layer" style="clip-path: inset(0 calc(100% - var(--p2)) 0 0);"><img src="static/images/corridor1-4_reflective_our.png" alt="Ours rendering" loading="lazy"><span class="tri-label" style="left:calc(var(--p1) + 10px);">Ours &middot; 22.51&nbsp;dB</span></div>
+            <div class="tri-layer" style="clip-path: inset(0 calc(100% - var(--p1)) 0 0);"><img src="static/images/corridor1-4_reflective_gsicp(1).png" alt="GS-ICP SLAM rendering" loading="lazy"><span class="tri-label" style="left:10px;">GS-ICP SLAM &middot; 17.15&nbsp;dB</span></div>
+            <div class="tri-handle" style="left:var(--p1);"><span class="cmp-knob">&#9664;&#9654;</span></div>
+            <div class="tri-handle" style="left:var(--p2);"><span class="cmp-knob">&#9664;&#9654;</span></div>
+          </div>
+          <p class="figure-caption has-text-centered">OpenLORIS Corridor 1-4, frame 100: reflective area.</p>
+        </div>
+        <div class="vid-pane" id="tri-corridor">
+          <div class="tri" tabindex="0" aria-label="Drag the bars to compare GS-ICP SLAM, ours and Spectral GS-SLAM">
+            <div class="tri-layer"><img src="static/images/spectral_slam_rendered.png" alt="Spectral GS-SLAM rendering" loading="lazy"><span class="tri-label" style="right:10px;">Spectral GS-SLAM &middot; 18.38&nbsp;dB</span></div>
+            <div class="tri-layer" style="clip-path: inset(0 calc(100% - var(--p2)) 0 0);"><img src="static/images/our_rendered.png" alt="Ours rendering" loading="lazy"><span class="tri-label" style="left:calc(var(--p1) + 10px);">Ours &middot; 22.51&nbsp;dB</span></div>
+            <div class="tri-layer" style="clip-path: inset(0 calc(100% - var(--p1)) 0 0);"><img src="static/images/gsicp_slam_rendered.png" alt="GS-ICP SLAM rendering" loading="lazy"><span class="tri-label" style="left:10px;">GS-ICP SLAM &middot; 17.15&nbsp;dB</span></div>
+            <div class="tri-handle" style="left:var(--p1);"><span class="cmp-knob">&#9664;&#9654;</span></div>
+            <div class="tri-handle" style="left:var(--p2);"><span class="cmp-knob">&#9664;&#9654;</span></div>
+          </div>
+          <p class="figure-caption has-text-centered">OpenLORIS Corridor 1-4, frame 1000: straight corridor.</p>
+        </div>
+      </div>
+      <p class="legend has-text-centered">Drag the two bars to compare. PSNR averaged over the full sequence.</p>
+      <h3 class="title is-5 has-text-centered" style="margin-top:2rem;">View synthesis on the sequences above</h3>
+      <div class="table-wrap"><table class="results-table compact">
+<thead><tr><th rowspan="2">Method</th><th colspan="3">NS-T Far</th><th colspan="3">S-NT Far Val.</th><th colspan="3">FR1 Desk</th><th colspan="3">FR2 XYZ</th><th colspan="3">FR3 Long Office</th><th colspan="3">Corridor 1-4</th></tr><tr><th>PSNR&uarr;</th><th>SSIM&uarr;</th><th>LPIPS&darr;</th><th>PSNR&uarr;</th><th>SSIM&uarr;</th><th>LPIPS&darr;</th><th>PSNR&uarr;</th><th>SSIM&uarr;</th><th>LPIPS&darr;</th><th>PSNR&uarr;</th><th>SSIM&uarr;</th><th>LPIPS&darr;</th><th>PSNR&uarr;</th><th>SSIM&uarr;</th><th>LPIPS&darr;</th><th>PSNR&uarr;</th><th>SSIM&uarr;</th><th>LPIPS&darr;</th></tr></thead><tbody>
+<tr><td class="method">GS-ICP SLAM</td><td>19.25</td><td>0.780</td><td>0.420</td><td>30.72</td><td style="background:#bbf7d0;">0.945</td><td style="background:#bbf7d0;">0.159</td><td>17.26</td><td>0.699</td><td>0.319</td><td>21.16</td><td>0.797</td><td>0.161</td><td>18.89</td><td>0.724</td><td>0.296</td><td>17.15</td><td>0.682</td><td>0.625</td></tr>
+<tr><td class="method">Spectral GS-SLAM</td><td>22.79</td><td>0.822</td><td>0.218</td><td>27.52</td><td>0.930</td><td>0.167</td><td>17.39</td><td>0.702</td><td>0.315</td><td>20.94</td><td>0.796</td><td>0.171</td><td>17.63</td><td>0.701</td><td>0.316</td><td>18.38</td><td>0.698</td><td>0.461</td></tr>
+<tr class="ours"><td class="method">Ours</td><td style="background:#bbf7d0;">27.02</td><td style="background:#bbf7d0;">0.872</td><td style="background:#bbf7d0;">0.170</td><td style="background:#bbf7d0;">31.59</td><td style="background:#bbf7d0;">0.945</td><td>0.166</td><td style="background:#bbf7d0;">18.74</td><td style="background:#bbf7d0;">0.731</td><td style="background:#bbf7d0;">0.293</td><td style="background:#bbf7d0;">22.85</td><td style="background:#bbf7d0;">0.824</td><td style="background:#bbf7d0;">0.145</td><td style="background:#bbf7d0;">20.94</td><td style="background:#bbf7d0;">0.765</td><td style="background:#bbf7d0;">0.228</td><td style="background:#bbf7d0;">22.51</td><td style="background:#bbf7d0;">0.773</td><td style="background:#bbf7d0;">0.392</td></tr>
+</tbody></table></div>
+      <p class="legend has-text-centered"><span style="background:#bbf7d0;">green</span> = best. Values averaged over the full sequence. Full rendering results are in the paper.</p>
+    </div>
+  </section>
+
+  <!-- ===================== INFORMATION ANALYSIS ===================== -->
+<section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Is the Corrected Information Honest?</h2>
+      <p class="content has-text-centered">
+        Rolling ANEES of the G-ICP and photometric terms: an honest covariance stays near 1, inside the grey band.
+        Blue is the conventional Hessian <i>H</i>, orange our cluster-robust correction.
+      </p>
+
+      <div class="tabs is-toggle is-centered vid-tabs" data-panes="info-panes">
+        <ul>
+          <li class="is-active"><a data-target="vid-snt">S-NT Far Val.</a></li>
+          <li><a data-target="vid-nst">NS-T Far</a></li>
+          <li><a data-target="vid-corridor">Corridor 1-4</a></li>
+        </ul>
+      </div>
+
+      <div id="info-panes">
+      <div class="vid-pane is-active" id="vid-snt">
+        <video controls muted loop playsinline autoplay preload="auto" src="static/videos/anees_structure_far_val.mp4"></video>
+        <p class="figure-caption has-text-centered">
+          <b>Textureless (TUM S-NT Far Val.).</b> The conventional photometric Hesisan is over-confident, our correction makes it 
+          stay within the honest band. G-ICP is already close to honest and changes little.
+        </p>
+      </div>
+      <div class="vid-pane" id="vid-nst">
+        <video controls muted loop playsinline preload="metadata" src="static/videos/anees_nostructure_far.mp4"></video>
+        <p class="figure-caption has-text-centered">
+          <b>Structureless (TUM NS-T Far).</b> The G-ICP Hessian is overconfident on the flat floor, and the
+          correction brings its ANEES down.
+        </p>
+      </div>
+      <div class="vid-pane" id="vid-corridor">
+        <video controls muted loop playsinline preload="metadata" src="static/videos/anees_corridor1-4.mp4"></video>
+        <p class="figure-caption has-text-centered">
+          <b>Corridor (OpenLORIS Corridor 1-4).</b> Along the straight corridor G-ICP degenerates; the corrected ANEES
+          stays around 2&ndash;3.
+        </p>
+      </div>
+      <!-- </div>
+
+      <img class="figure-img" style="max-width:760px;display:block;margin:2rem auto 0;" src="static/images/anees.jpg" alt="ANEES over time for conventional and corrected information on three representative sequences" loading="lazy"> -->
+    </div>
+  </section>
+
+
+  <!-- ===================== BIBTEX ===================== -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <div class="bibtex-header">
+        <h2 class="title">BibTeX</h2>
+        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+          <i class="fas fa-copy"></i>
+          <span class="copy-text">Copy</span>
+        </button>
+      </div>
+      <!-- TODO: citation key and authors -->
+      <pre id="bibtex-code"><code>@inproceedings{borghi2026ClusterRobust,
+  title     = {CR-GS SLAM: Cluster-Robust Information Fusion for RGB-D Gaussian Splatting SLAM in Degenerate Scenes},
+  author    = {Gaia Borghi and João Carlos Virgolino Soares and Claudio Semini},
+  booktitle = {arxiv},
+  year      = {2026}
+}</code></pre>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>,
+              adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  // ---- Video sync: the leader drives, followers follow its clock ----
+  // Small drift is corrected by nudging the follower's speed (no visible jump);
+  // only a big drift (loop restart, seek, stall) is fixed by seeking.
+  function linkVideos(leader, followers) {
+    let stalled = false;
+    followers.forEach(function (f) {
+      f.autoplay = false; f.removeAttribute('autoplay'); f.loop = false; f.dataset.follower = '1';
+      f.addEventListener('waiting', function () { if (!leader.paused) { stalled = true; leader.pause(); } });
+      f.addEventListener('canplay', function () { if (stalled) { stalled = false; leader.play().catch(function () {}); } });
+    });
+    function align() {
+      followers.forEach(function (f) {
+        if (Math.abs(f.currentTime - leader.currentTime) > 0.03) f.currentTime = leader.currentTime;
+        f.playbackRate = 1;
+      });
+    }
+    leader.addEventListener('play', function () { align(); followers.forEach(function (f) { f.play().catch(function () {}); }); });
+    leader.addEventListener('pause', function () { followers.forEach(function (f) { f.pause(); }); align(); });
+    leader.addEventListener('seeked', align);
+    (function tick() {
+      if (!leader.paused) followers.forEach(function (f) {
+        if (f.readyState < 2 || f.seeking) return;
+        const d = leader.currentTime - f.currentTime;
+        if (Math.abs(d) > 0.25) { f.currentTime = leader.currentTime; f.playbackRate = 1; }
+        else f.playbackRate = Math.abs(d) < 0.02 ? 1 : 1 + Math.max(-0.15, Math.min(0.15, 2 * d));
+        if (f.paused && leader.currentTime < f.duration - 0.05) f.play().catch(function () {});
+      });
+      requestAnimationFrame(tick);
+    })();
+  }
+
+  // Videos with the same data-sync value play in lockstep (the one with data-sync-lead, or the first, leads).
+  const syncGroups = {};
+  document.querySelectorAll('video[data-sync]').forEach(function (v) { (syncGroups[v.dataset.sync] = syncGroups[v.dataset.sync] || []).push(v); });
+  Object.values(syncGroups).forEach(function (g) {
+    if (g.length < 2) return;
+    const lead = g.find(function (v) { return v.hasAttribute('data-sync-lead'); }) || g[0];
+    linkVideos(lead, g.filter(function (v) { return v !== lead; }));
+  });
+
+  // ---- Comparison sliders: two synced videos, the top one clipped at the bar ----
+  document.querySelectorAll('.cmp').forEach(function (box) {
+    const base = box.querySelector('.cmp-base'), top = box.querySelector('.cmp-top');
+    let dragging = false;
+    function setPos(clientX) {
+      const r = box.getBoundingClientRect();
+      box.style.setProperty('--pos', (Math.min(1, Math.max(0, (clientX - r.left) / r.width)) * 100) + '%');
+    }
+    box.addEventListener('pointerdown', function (e) { dragging = true; box.setPointerCapture(e.pointerId); setPos(e.clientX); });
+    box.addEventListener('pointermove', function (e) { if (dragging) setPos(e.clientX); });
+    box.addEventListener('pointerup', function () { dragging = false; });
+    box.addEventListener('pointercancel', function () { dragging = false; });
+    box.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const cur = parseFloat(getComputedStyle(box).getPropertyValue('--pos')) || 50;
+      box.style.setProperty('--pos', Math.min(100, Math.max(0, cur + (e.key === 'ArrowRight' ? 5 : -5))) + '%');
+      e.preventDefault();
+    });
+    linkVideos(base, [top]);
+    base.addEventListener('play', function () { setBtn(false); });
+    base.addEventListener('pause', function () { setBtn(true); });
+    const btn = box.parentElement.querySelector('.cmp-play');
+    function setBtn(paused) {
+      if (!btn) return;
+      btn.innerHTML = paused
+        ? '<span class="icon"><i class="fas fa-play"></i></span><span>Play</span>'
+        : '<span class="icon"><i class="fas fa-pause"></i></span><span>Pause</span>';
+    }
+    if (btn) btn.addEventListener('click', function () {
+      if (base.paused) base.play().catch(function () {}); else base.pause();
+    });
+  });
+
+  // ---- Three-way image slider: drag the nearest bar ----
+  document.querySelectorAll('.tri').forEach(function (box) {
+    let which = null;
+    const gap = 3;  // minimum distance between the bars, in %
+    function get(n) { return parseFloat(box.style.getPropertyValue(n)) || (n === '--p1' ? 33.33 : 66.67); }
+    function frac(clientX) { const r = box.getBoundingClientRect(); return Math.min(100, Math.max(0, (clientX - r.left) / r.width * 100)); }
+    function move(x) {
+      if (which === '--p1') box.style.setProperty('--p1', Math.min(x, get('--p2') - gap) + '%');
+      else box.style.setProperty('--p2', Math.max(x, get('--p1') + gap) + '%');
+    }
+    box.addEventListener('pointerdown', function (e) {
+      const x = frac(e.clientX);
+      which = Math.abs(x - get('--p1')) <= Math.abs(x - get('--p2')) ? '--p1' : '--p2';
+      box.setPointerCapture(e.pointerId); move(x);
+    });
+    box.addEventListener('pointermove', function (e) { if (which) move(frac(e.clientX)); });
+    box.addEventListener('pointerup', function () { which = null; });
+    box.addEventListener('pointercancel', function () { which = null; });
+  });
+
+  // ---- Tabs: show the selected pane, pause the videos in the others ----
+  document.querySelectorAll('.vid-tabs[data-panes]').forEach(function (bar) {
+    const holder = document.getElementById(bar.dataset.panes);
+    const links = bar.querySelectorAll('a[data-target]');
+    links.forEach(function (link) {
+      link.addEventListener('click', function () {
+        links.forEach(function (l) { l.parentElement.classList.remove('is-active'); });
+        link.parentElement.classList.add('is-active');
+        holder.querySelectorAll(':scope > .vid-pane').forEach(function (pane) {
+          const active = pane.id === link.dataset.target;
+          pane.classList.toggle('is-active', active);
+          const videos = pane.querySelectorAll('video:not([data-follower])');   // followers are driven by their leader
+          videos.forEach(function (v) {
+            if (active) { v.currentTime = 0; v.play().catch(function () {}); } else { v.pause(); }
+          });
+        });
+      });
+    });
+  });
+  </script>
+
+</body>
+</html>
